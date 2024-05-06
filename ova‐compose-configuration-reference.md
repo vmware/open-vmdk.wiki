@@ -67,6 +67,8 @@ hardware:
 ...
 ```
 
+Optionally, each `hardware` item can have a `configuration` setting. If set, the hardware item will be present only for that particular `configuration`. This is useful to have different memory sizes, number of CPUs per configuration, or make hardware items only present for a particular configuration.
+
 ### `cpus`
 
 Set to the number of CPUs.
@@ -110,3 +112,20 @@ For `disk_image`, the file name should end with `.vmdk`. For `raw_image` it shou
 If set with `raw_image`, this raw image will be converted to streamable vmdk format if it exists and is either newer if a file with the same name but the extension `.vmdk` exists and is older or does not exist. If the raw image does not exist, but a file with the extension `.vmdk` exists, that will be used, as if set with `disk_image`.
 
 The file will be packed within the OVA. Alternatively, if `disk_capacity` is set, an empty disk will be created. Set size can be set with units, for example `100MB` or `12GB`.
+
+#### `scsi_controller`, `sata_controller` or `ide_controller`
+
+A controller. Each controller can have 0 or more other devices attached.
+
+#### `usb_controller`
+
+USB controller.
+
+#### `video_card`
+
+Video card.
+
+#### `vmci`
+
+VMCI device.
+
