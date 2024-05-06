@@ -1,4 +1,4 @@
-## `system`
+## `system` (required)
 
 Describes various aspects of the system.
 
@@ -10,15 +10,15 @@ system:
     firmware: efi
     secure_boot: true
 ```
-### `name`
+### `name` (required)
 
 The name of the system.
 
-### `type`
+### `type` (required)
 
 The system type. More specifically, the hardware version.
 
-### `os_vmw`
+### `os_vmw` (required)
 
 The OS id.
 
@@ -26,11 +26,11 @@ The OS id.
 
 Boolean, whether to use secure boot.
 
-### `default_configuration`
+### `default_configuration` (optional)
 
 If multiple configurations are configured (see below), set the default configuration.
 
-## `networks`
+## `networks` (required)
 
 A dictionary with a network configuration for each item. The key must be unique and is an identifier that can be used below in the `hardware` configuration to connect to an `ethernet` device. Valid fields are `name` and `description`.
 
@@ -42,18 +42,18 @@ networks:
         description: "The VM Network network"
 ```
 
-### `name`
+### `name`  (required)
 
 The name of the network. Will be used in the OVF as a child of `NetworkSection` as the attribute `ovf:name` for the tag `Network:
 ```xml
 <Network ovf:name="VM Network">
 ```
 
-### `description`
+### `description`  (required)
 
 Tex to describe this network, used for the chield `Description` of `Network`.
 
-## `hardware`
+## `hardware`  (required)
 
 A dictionary with unique keys, each identifying a hardware item. Each key can have any string value, but the keys `cpus` and `memory` are reserved. Each item in the dictionay, except `cpus` and `memory`, must have a `type` field, which can have any of the values below under "Hardware Items".
 
@@ -69,11 +69,11 @@ hardware:
 
 Optionally, each `hardware` item can have a `configuration` setting. If set, the hardware item will be present only for that particular `configuration`. This is useful to have different memory sizes, number of CPUs per configuration, or make hardware items only present for a particular configuration.
 
-### `cpus`
+### `cpus`  (required)
 
 Set to the number of CPUs.
 
-### `memory`
+### `memory`  (required)
 
 Set to the size of memory in megabyte units.
 
@@ -107,7 +107,9 @@ A floppy device. Very similar to `cd_drive`, but does not need to be connected t
 
 #### `hard_disk`
 
-A hard disk. This can be set to an image file in streamable vmdk format with `disk_image` or a raw file image with `raw_image`, or an empty disk if `capacity` is set.
+A hard disk. This can be set to an image file in streamable vmdk format with `disk_image` or a raw file image with `raw_image`, or an empty disk if `disk_capacity` is set. One of `disk_image`, `raw_image`, or `capacity` is required.
+
+The vmdk file will be packed within the OVA. Alternatively, if `disk_capacity` is set, an empty disk will be created. Set size can be set with units, for example `100MB` or `12GB`.
 
 ##### `disk_id`
 
@@ -115,33 +117,29 @@ Optionally, set the id, as used for the attribute `rasd:HostResource` in the OVF
 
 ##### `disk_capacity`
 
-The disk capacity if the disk shall be empty.
+The disk capacity if the disk shall be empty. Mutually exclusive with `disk_image` and `raw_image`.
 
-##### `disk_image`
+##### `disk_image` (required if neither `raw_image` nor `disk_capacity` are set)
 
-Set the filename for the vmdk image. The file name should end with `.vmdk`.
+Set the filename for the vmdk image. The file name should end with `.vmdk`. If `raw_image` is set, this is optional. If both `raw_image` and `disk_image` are set, the raw image, if it exists, will be converted, using `vmdk-convert`, to streamable VMDK format with the name set by `disk_image`.
 
 ##### `file_id`
 
 Optionally, similar to `disk_id`, set the id, as used for the attribute `ovf:fileRef` in the OVF file. Only needed if post processors use this. If not set, an id will be generated automatically.
 
-##### `parent`
+##### `parent` (required)
 
 Mist be set to a controller of the types `nvme_controller` , `scsi_controller`, `sata_controller` or `ide_controller`.
 
-##### `raw_image`
+##### `raw_image` (required if neither `disk_image` nor `disk_capacity` are set)
 
 The file name should end with `.img`.
 
+If set with `raw_image`, this raw image will be converted to streamable vmdk format if it exists and is either a file with the same name but the extension `.vmdk` (or as set with `disk_image`) exists and is older or does not exist. If the raw image does not exist, but a file with the extension `.vmdk` exists or a file set with `disk_image, that will be used.
+
 ##### `units`
 
-Optionally, set the units to be used in the OVF file for `capacity`. This can be `byte`, `KB`, `MB`, `GB`, `TB`, or any of 'byte * 2^10', 'byte * 2^20', 'byte * 2^30' or 'byte * 2^40'. The default is `byte`. This is only useful if any post processors of the OVF file expect a specific unit.
-
-
-
-If set with `raw_image`, this raw image will be converted to streamable vmdk format if it exists and is either a file with the same name but the extension `.vmdk` exists and is older or does not exist. If the raw image does not exist, but a file with the extension `.vmdk` exists, that will be used, as if set with `disk_image`.
-
-The file will be packed within the OVA. Alternatively, if `disk_capacity` is set, an empty disk will be created. Set size can be set with units, for example `100MB` or `12GB`.
+Optionally, set the units to be used in the OVF file for `capacity`. This can be `byte`, `KB`, `MB`, `GB`, `TB`, or any of `byte * 2^10`, `byte * 2^20`, `byte * 2^30` or `byte * 2^40`. The default is `byte`. This is only useful if any post processors of the OVF file expect a specific unit.
 
 #### `nvme_controller` , `scsi_controller`, `sata_controller` or `ide_controller`
 
@@ -159,3 +157,12 @@ Video card.
 
 VMCI device.
 
+### `product_sections` (optional)
+
+A list of product sections. Each product section has the following settings:
+
+#### `categories` (optional)
+
+A dictionary with a key id and a name.
+
+#### `
