@@ -113,21 +113,25 @@ A hard disk. This can be set to an image file in streamable vmdk format with `di
 
 Optionally, set the id, as used for the attribute `rasd:HostResource` in the OVF file. Only needed if post processors use this. If not set, an id will be generated automatically.
 
+##### `disk_capacity`
+
+The disk capacity if the disk shall be empty.
+
+##### `disk_image`
+
+Set the filename for the vmdk image. The file name should end with `.vmdk`.
+
 ##### `file_id`
 
 Optionally, similar to `disk_id`, set the id, as used for the attribute `ovf:fileRef` in the OVF file. Only needed if post processors use this. If not set, an id will be generated automatically.
 
-##### `disk_image`
+##### `parent`
 
-Set the filename for the vmdk image, The file name should end with `.vmdk`.
+Mist be set to a controller of the types `nvme_controller` , `scsi_controller`, `sata_controller` or `ide_controller`.
 
 ##### `raw_image`
 
 The file name should end with `.img`.
-
-##### `disk_capacity`
-
-The disk capacity if the disk shall be empty.
 
 ##### `units`
 
@@ -135,11 +139,11 @@ Optionally, set the units to be used in the OVF file for `capacity`. This can be
 
 
 
-If set with `raw_image`, this raw image will be converted to streamable vmdk format if it exists and is either newer if a file with the same name but the extension `.vmdk` exists and is older or does not exist. If the raw image does not exist, but a file with the extension `.vmdk` exists, that will be used, as if set with `disk_image`.
+If set with `raw_image`, this raw image will be converted to streamable vmdk format if it exists and is either a file with the same name but the extension `.vmdk` exists and is older or does not exist. If the raw image does not exist, but a file with the extension `.vmdk` exists, that will be used, as if set with `disk_image`.
 
 The file will be packed within the OVA. Alternatively, if `disk_capacity` is set, an empty disk will be created. Set size can be set with units, for example `100MB` or `12GB`.
 
-#### nvme_controller , `scsi_controller`, `sata_controller` or `ide_controller`
+#### `nvme_controller` , `scsi_controller`, `sata_controller` or `ide_controller`
 
 A controller. Each controller can have 0 or more other devices attached.
 
