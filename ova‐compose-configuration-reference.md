@@ -77,7 +77,9 @@ Set to the number of CPUs.
 
 Set to the size of memory in megabyte units.
 
-### Hardware items
+### Hardware Item Types
+
+Valid values for `type` are below:
 
 #### `cd_drive`
 
