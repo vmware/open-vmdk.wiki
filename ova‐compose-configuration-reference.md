@@ -178,13 +178,77 @@ Optional settings:
 
 VMCI device.
 
-### `product_sections` (optional)
+## `configurations` (optional)
 
-A list of product sections. Each product section has the following settings:
+Defines different deployment configurations that can be selected when deploying the OVA. Each configuration is identified by a unique key and contains settings that describe how the VM should be configured when that option is selected.
 
-#### `categories` (optional)
+Example:
 
-A dictionary with a key id and a name.
+```yaml
+configurations:
+    tall:
+        label: Tall
+        description: Small configuration with minimal resources
+    grande:
+        label: Grande
+        description: Medium configuration with balanced resources
+        default: true
+    venti:
+        label: Venti
+        description: Large configuration with maximum resources
+```
+
+These configurations can be referenced from hardware items using the `configuration` property to make certain hardware components available only in specific configurations.
+
+### Configuration Properties
+
+#### `label` (required)
+
+The display name of the configuration that will be shown in the deployment UI.
+
+#### `description` (required)
+
+A text description explaining what this configuration provides.
+
+#### `default` (optional)
+
+Boolean value that, if set to `true`, makes this configuration the default selection. Only one configuration should have this set to `true`. 
+
+Alternatively, the default configuration can be specified using the `default_configuration` property in the `system` section.
+
+### Usage with Hardware Items
+
+Hardware items can be made configuration-specific by setting their `configuration` property:
+
+```yaml
+hardware:
+    cpus_small:
+        type: cpus
+        number: 2
+        configuration: tall
+    cpus_medium:
+        type: cpus
+        number: 4
+        configuration: grande
+    cpus_large:
+        type: cpus
+        number: 8
+        configuration: venti
+    memory_small:
+        type: memory
+        size: 2048
+        configuration: tall
+    memory_medium:
+        type: memory
+        size: 4096
+        configuration: grande
+    memory_large:
+        type: memory
+        size: 8192
+        configuration: venti
+```
+
+This allows creating deployment options with different resource allocations or hardware configurations.
 
 ## `annotation`
 
