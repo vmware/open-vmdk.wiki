@@ -250,6 +250,152 @@ hardware:
 
 This allows creating deployment options with different resource allocations or hardware configurations.
 
+## `product_sections` (optional)
+
+A list of product sections that provide information about the virtual appliance. Each product section can define product information and properties that can be configured during deployment.
+
+Example:
+
+```yaml
+product_sections:
+    - product: An Example VM
+      class: foo
+      vendor: A Company Inc.
+      properties:
+          vmname:
+            type: string
+            value: "Awesome Appliance"  
+
+    - instance: bar
+      transports:
+        - iso
+        - com.vmware.guestInfo
+      categories:
+          some: Some Properties
+      properties:
+          prop.int:
+              user_configurable: true
+              type: uint16
+              value: '50000'
+              description: "an unsigned integer"
+              label: "integer"
+              category: some
+```
+
+### Product Section Properties
+
+#### `product` (optional)
+
+The name of the product.
+
+#### `vendor` (optional)
+
+The vendor or company name.
+
+#### `version` (optional)
+
+The product version.
+
+#### `full_version` (optional)
+
+A more detailed version string.
+
+#### `info` (optional)
+
+Information about the installed software. Default is "Information about the installed software".
+
+#### `class` (optional)
+
+The class of the product section.
+
+#### `instance` (optional)
+
+The instance identifier for the product section.
+
+#### `required` (optional)
+
+Boolean indicating if the product section is required.
+
+### Transport and Properties
+
+#### `transports` (optional)
+
+A list of transport methods for properties. Valid values are:
+- `iso`: Properties are passed via an ISO image
+- `com.vmware.guestInfo`: Properties are passed via VMware guestInfo
+
+At least one transport method must be specified to make properties visible inside the guest.
+
+#### `categories` (optional)
+
+A dictionary of categories for grouping properties. Each entry has a key (category ID) and a value (category name).
+
+Example:
+```yaml
+categories:
+    network: Network Settings
+    auth: Authentication Settings
+```
+
+#### `properties` (optional)
+
+A dictionary of properties that can be configured during deployment. Each property is identified by a key and contains settings defining its behavior.
+
+Each property can have the following settings:
+
+##### `type` (required)
+
+The data type of the property. Common types include:
+- `string`: Text value
+- `boolean`: True/false value
+- `int`, `uint8`, `uint16`, `uint32`: Integer values
+- `password`: Masked text input for sensitive data
+
+##### `value` (optional)
+
+The default value for the property.
+
+##### `user_configurable` (optional)
+
+Boolean indicating if the user can modify this property during deployment. Default is `false`.
+
+##### `qualifiers` (optional)
+
+Additional qualifiers for the property.
+
+##### `password` (optional)
+
+Boolean indicating if this property contains sensitive information that should be masked. Default is `false`.
+
+##### `label` (optional)
+
+Display name for the property in the deployment UI.
+
+##### `description` (optional)
+
+Detailed description of the property.
+
+##### `category` (optional)
+
+References a category ID defined in the `categories` section to group related properties.
+
+##### `required` (optional)
+
+Boolean indicating if this property must be set. Default is `false`.
+
+### Simplified Product Configuration
+
+For simple cases, you can use the `product` section at the top level instead of `product_sections`:
+
+```yaml
+product:
+    product: An Example VM
+    vendor: A Company Inc.
+    version: 1.0
+```
+
+This will create a single product section with the specified information.
+
 ## `annotation`
 
 * `text`: The annotation text to include
