@@ -167,6 +167,13 @@ USB2 and US3 controller, respectively.
 
 Video card.
 
+Optional settings:
+
+* `useAutoDetect`: Boolean (default: "false")
+* `videoRamSizeInKB`: Memory size (default: "4096")
+* `enable3DSupport`: Boolean (default: "false")
+* `use3dRenderer`: Renderer type (default: "automatic")
+
 #### `vmci`
 
 VMCI device.
