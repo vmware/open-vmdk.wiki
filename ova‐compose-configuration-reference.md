@@ -10,13 +10,25 @@ system:
     firmware: efi
     secure_boot: true
 ```
+### `default_configuration` (optional)
+
+If multiple configurations are configured (see below), set the default configuration.
+
 ### `name` (required)
 
 The name of the system.
 
-### `type` (required)
+### `no_default_configs`
 
-The system type. More specifically, the hardware version.
+Boolean to disable default hardware configurations.
+
+### `os_cim`
+
+The OS identifier in CIM format (default: 100)
+
+### `os_name`
+
+Name of the operating system. This is usually not needed, but can be set optionally.
 
 ### `os_vmw` (required)
 
@@ -26,9 +38,9 @@ The OS id.
 
 Boolean, whether to use secure boot.
 
-### `default_configuration` (optional)
+### `type` (required)
 
-If multiple configurations are configured (see below), set the default configuration.
+The system type. More specifically, the hardware version.
 
 ## `networks` (required)
 
