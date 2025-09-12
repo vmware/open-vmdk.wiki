@@ -177,7 +177,7 @@ A list of product sections. Each product section has the following settings:
 
 A dictionary with a key id and a name.
 
-## `annotation section`
+## `annotation`
 
 * `text`: The annotation text to include
 * `file`: Path to a file containing the annotation text
