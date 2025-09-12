@@ -113,6 +113,8 @@ Example:
         network: vm_network
 ```
 
+Optionally, an `address` key with the MAC address can be set.
+
 #### `floppy`
 
 A floppy device. Very similar to `cd_drive`, but does not need to be connected to a controller.
