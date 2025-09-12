@@ -40,7 +40,7 @@ Boolean, whether to use secure boot.
 
 ### `type` (required)
 
-The system type. More specifically, the hardware version. It's possible to set multiple version, separtated by spaces. The host will use the highest version it supports upon deployment.
+The system type. More specifically, the hardware version. It's possible to set multiple versions, separated by spaces. The host will use the highest version it supports upon deployment.
 
 ## `networks` (required)
 
