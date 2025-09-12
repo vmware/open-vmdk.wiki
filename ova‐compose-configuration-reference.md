@@ -177,6 +177,14 @@ A list of product sections. Each product section has the following settings:
 
 A dictionary with a key id and a name.
 
+## `annotation section`
+
+* `text`: The annotation text to include
+* `file`: Path to a file containing the annotation text
+* `info`: Information about the annotation (default: "Description of the Product")
+
+The `text` and `file` options are mutually exclusive.
+
 ## `extra_configs`
 
 A dictionary of VMware specific (`ExtraConfigs`) options. The name of the config is the key. The value is a dictionary with the required key `value`, and an optional boolean `required`. The type of the `value` can be `boolean`, `int` or `str`.
@@ -186,3 +194,12 @@ extra_configs:
         required: false
         value: 123
 ```
+
+## `eula`
+
+* `text`: The license text to include
+* `file`: Path to a file containing the license text
+* `info`: Information about the license (default: "End User License Agreement")
+
+The `text` and `file` options are mutually exclusive.
+
