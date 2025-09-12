@@ -177,4 +177,12 @@ A list of product sections. Each product section has the following settings:
 
 A dictionary with a key id and a name.
 
-#### `
+## `extra_configs`:
+
+A dictionary of VMware specific (`ExtraConfigs`) options. The name of the config is the key. The value is a dictionary with the required key `value`, and an optional boolean `required`. The type of the `value` can be `boolean`, `int` or `str`.
+```
+extra_configs:
+    foo:
+        required: false
+        value: 123
+```
