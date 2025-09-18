@@ -353,11 +353,32 @@ The data type of the property. Common types include:
 
 ##### `value` (optional)
 
-The default value for the property.
+The default value for the property. This can be either:
+
+1. A simple string value:
+   ```yaml
+   value: default value
+   ```
+
+2. A dictionary with configuration-specific values:
+   ```yaml
+   value:
+     default: default value  # Used when none of the specified configurations is selected
+     configurations:
+       tall: small value     # Value when 'tall' configuration is selected
+       grande: medium value  # Value when 'grande' configuration is selected
+       venti: large value    # Value when 'venti' configuration is selected
+   ```
+
+##### `configuration` (optional)
+
+If set, the property will be only user configurable for that configuration (deployment option). `user_configurable` (see below) must be set as well.
 
 ##### `user_configurable` (optional)
 
 Boolean indicating if the user can modify this property during deployment. Default is `false`.
+
+If a `configuration` is set, the property will only be user configurable for that configuration (deployment option).
 
 ##### `qualifiers` (optional)
 
