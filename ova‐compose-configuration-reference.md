@@ -14,6 +14,10 @@ system:
 
 If multiple configurations are configured (see below), set the default configuration.
 
+### `firmware`
+
+Must be either `bios` or `efi`.
+
 ### `name` (required)
 
 The name of the system.
